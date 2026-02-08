@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Arshiya</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@1&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="heart-container" id="heart-container"></div>
+
+    <div id="music-container">
+        <button id="playBtn">🎵 Play Our Song</button>
+        <audio id="bgMusic" src="your-song.mp3" loop></audio>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="glow">Happy Birthday, Arshiya</h1>
+            <p class="subtitle">To the most beautiful person in my world ❤️</p>
+        </header>
+
+        <div class="photo-gallery">
+            <div class="polaroid" style="--i:1"><img src="img1.jpeg" alt="1"><p>Your Smile</p></div>
+            <div class="polaroid" style="--i:-2"><img src="img2.jpeg" alt="2"><p>Moments</p></div>
+            <div class="polaroid" style="--i:3"><img src="img3.jpeg" alt="3"><p>My Everything</p></div>
+            <div class="polaroid" style="--i:-1"><img src="img4.jpeg" alt="4"><p>Pure Magic</p></div>
+            <div class="polaroid" style="--i:2"><img src="img5.jpeg" alt="5"><p>Forever Yours</p></div>
+            <div class="polaroid" style="--i:-3"><img src="img6.jpeg" alt="6"><p>Queen</p></div>
+            <div class="polaroid" style="--i:4">
+    <video class="card-video" muted loop autoplay playsinline>
+        <source src="vid1.mp4" type="video/mp4">
+    </video>
+    <p>Love in Motion</p>
+</div>
+
+<div class="polaroid" style="--i:-2">
+    <video class="card-video" muted loop autoplay playsinline>
+        <source src="vid2.mp4" type="video/mp4">
+    </video>
+    <p>Our Memories</p>
+</div>
+
+<div class="polaroid" style="--i:1">
+    <video class="card-video" muted loop autoplay playsinline>
+        <source src="vid3.mp4" type="video/mp4">
+    </video>
+    <p>Thinking of You</p>
+</div>
+        </div>
+
+        <div class="love-letter">
+            <h2 class="dancing-font" style="color: var(--romantic-pink); font-size: 2.5rem;">To My Dearest,</h2>
+            <p id="quote-display">"In all the world, there is no heart for me like yours."</p>
+            
+            <div class="secret-box">
+                <p class="secret-note">I've already planned our next 100 birthdays together. ❤️</p>
+            </div>
+
+            <button id="surpriseBtn">Click for a Surprise</button>
+        </div>
+    </div>
+
+    <div id="surpriseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="heart-icon">💝</div>
+            <h2 class="dancing-font">For My Arshiya</h2>
+            <p class="romantic-text">
+                You are my <strong>favorite thought</strong>, my favorite person, and my favorite reason to smile. <br><br>
+                Today, I just want you to know that you are loved more than words can ever express. 
+                May your birthday be as <strong>radiant</strong> as your soul. ✨
+            </p>
+            <div class="floating-icons">✨ 🌸 💖 🎈</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+:root {
+    --romantic-pink: #ff4d6d;
+    --soft-cream: #fff0f3;
+    --deep-burgundy: #590d22;
+    --pop-pink: #c9184a;
+}
+
+body {
+    margin: 0; padding: 0;
+    background-color: #0d0d0d;
+    color: var(--soft-cream);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 40px 15px; z-index: 10; position: relative;
+}
+
+/* Mobile Friendly Music Btn */
+#music-container { position: fixed; top: 15px; right: 15px; z-index: 1000; }
+#playBtn {
+    background: rgba(255, 77, 109, 0.3);
+    border: 2px solid var(--romantic-pink);
+    color: white; padding: 8px 15px; border-radius: 20px;
+    cursor: pointer; backdrop-filter: blur(5px); font-size: 0.8rem;
+}
+
+h1.glow {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 10vw, 4rem);
+    color: var(--romantic-pink);
+    text-align: center;
+    text-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+}
+
+/* Update the gallery to allow wrapping */
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to move to the next row */
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px; /* Limits width so they are forced to wrap into rows */
+    margin: 0 auto;
+}
+
+/* Update the polaroid size for a 2-row layout */
+.polaroid {
+    background: white;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transform: rotate(calc(var(--i) * 2deg));
+    transition: 0.3s;
+    
+    /* FIX: This ensures 3 photos per row on desktop and 2 on mobile */
+    flex: 0 1 calc(30% - 20px); 
+    min-width: 150px; /* Prevents them from getting too tiny */
+}
+.card-video {
+    width: 220px; /* Match your photo width */
+    height: 280px; /* Match your photo height */
+    object-fit: cover; /* This crops the video to fit the frame perfectly */
+    display: block;
+}
+
+/* For mobile responsiveness */
+@media (max-width: 600px) {
+    .card-video {
+        width: 140px;
+        height: 180px;
+    }
+}
+/* Ensure images fill the polaroid container */
+.polaroid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4; /* Keeps all photos the same size and shape */
+    object-fit: cover;
+}/* Smaller for phone screens */
+.polaroid p { color: #333; font-family: 'Dancing Script', cursive; text-align: center; font-size: 0.9rem; margin-top: 8px; }
+
+/* Bright Pink Bubbles */
+.love-bubble {
+    position: fixed; bottom: -60px;
+    background: var(--romantic-pink);
+    color: white; padding: 10px 20px; border-radius: 25px;
+    border: 2px solid white; cursor: pointer; z-index: 1000;
+    font-weight: 600; font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.8);
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Secret Note */
+.secret-note {
+    background: #222; color: transparent; padding: 12px;
+    border-radius: 12px; cursor: pointer; transition: 0.5s;
+    border: 1px dashed var(--romantic-pink);
+}
+.secret-note:active, .secret-note:hover { background: white; color: var(--romantic-pink); }
+
+.love-letter {
+    margin-top: 40px; text-align: center; width: 90%;
+    max-width: 500px; background: rgba(255, 255, 255, 0.05);
+    padding: 30px 20px; border-radius: 25px; backdrop-filter: blur(8px);
+}
+
+#surpriseBtn {
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white; border: none; padding: 15px 30px;
+    border-radius: 50px; cursor: pointer; font-size: 1.1rem;
+    margin-top: 20px;
+}
+
+/* Fixed Scrollable Modal */
+.modal {
+    display: none; position: fixed; z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); backdrop-filter: blur(10px);
+}
+.modal-content {
+    background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+    margin: 10vh auto; padding: 30px 20px; border-radius: 30px;
+    width: 85%; max-width: 400px; text-align: center;
+    position: relative; box-shadow: 0 0 40px rgba(255, 77, 109, 0.5);
+    max-height: 75vh; overflow-y: auto; border: 2px solid white;
+}
+.romantic-text { color: var(--deep-burgundy); font-size: 1.1rem; font-weight: 500; line-height: 1.6; }
+.dancing-font { font-family: 'Dancing Script', cursive; color: var(--pop-pink); font-size: 2.5rem; }
+.close { position: absolute; right: 20px; top: 15px; font-size: 30px; color: var(--romantic-pink); cursor: pointer; }
+
+.heart { position: fixed; top: -20px; color: var(--romantic-pink); z-index: 1; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
